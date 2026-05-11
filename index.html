@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>EU Nexus — Europäischer Rat</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script src="https://unpkg.com/framer-motion/dist/framer-motion.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#020202;
+overflow-x:hidden;
+color:white;
+}
+
+/* =========================
+BACKGROUND
+========================= */
+
+.bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-10;
+background:#020202;
+}
+
+.gradient{
+position:absolute;
+width:1200px;
+height:1200px;
+border-radius:50%;
+filter:blur(140px);
+opacity:0.18;
+animation:move 18s ease-in-out infinite alternate;
+}
+
+.g1{
+background:#ffffff;
+top:-200px;
+left:-250px;
+}
+
+.g2{
+background:#6f6f6f;
+bottom:-300px;
+right:-250px;
+animation-delay:3s;
+}
+
+.g3{
+background:#3a3a3a;
+top:30%;
+left:40%;
+animation-delay:6s;
+}
+
+@keyframes move{
+0%{
+transform:translate(0px,0px) scale(1);
+}
+100%{
+transform:translate(120px,-80px) scale(1.2);
+}
+}
+
+.grid{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+background-size:70px 70px;
+mask-image:radial-gradient(circle at center, black, transparent 80%);
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:100;
+backdrop-filter:blur(25px);
+background:rgba(255,255,255,0.03);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-inner{
+max-width:1400px;
+margin:auto;
+padding:18px 20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:1.3rem;
+font-weight:800;
+letter-spacing:4px;
+display:flex;
+gap:2px;
+}
+
+.logo span{
+opacity:0;
+animation:letter .6s forwards;
+}
+
+.logo span:nth-child(1){animation-delay:.1s}
+.logo span:nth-child(2){animation-delay:.2s}
+.logo span:nth-child(3){animation-delay:.3s}
+.logo span:nth-child(4){animation-delay:.4s}
+.logo span:nth-child(5){animation-delay:.5s}
+.logo span:nth-child(6){animation-delay:.6s}
+.logo span:nth-child(7){animation-delay:.7s}
+
+@keyframes letter{
+to{
+opacity:1;
+transform:translateY(0px);
+}
+from{
+opacity:0;
+transform:translateY(10px);
+}
+}
+
+.nav-links{
+display:flex;
+gap:14px;
+}
+
+.nav-links button{
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+padding:12px 18px;
+border-radius:14px;
+color:white;
+cursor:pointer;
+transition:.35s;
+backdrop-filter:blur(20px);
+}
+
+.nav-links button:hover{
+transform:translateY(-2px);
+background:rgba(255,255,255,0.12);
+box-shadow:0 0 25px rgba(255,255,255,0.15);
+}
+
+/* =========================
+SECTIONS
+========================= */
+
+.section{
+display:none;
+min-height:100vh;
+padding:120px 20px 60px;
+max-width:1400px;
+margin:auto;
+animation:fade .7s ease;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0px);
+}
+}
+
+.hero{
+text-align:center;
+margin-bottom:70px;
+}
+
+.hero h1{
+font-size:5rem;
+font-weight:900;
+line-height:1;
+margin-bottom:20px;
+background:linear-gradient(to right,#fff,#888,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:900px;
+margin:auto;
+font-size:1.15rem;
+line-height:1.8;
+color:#bdbdbd;
+}
+
+/* =========================
+GLASS CARDS
+========================= */
+
+.grid-layout{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:28px;
+padding:28px;
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(
+120deg,
+transparent,
+rgba(255,255,255,0.06),
+transparent
+);
+transform:translateX(-100%);
+transition:.8s;
+}
+
+.card:hover::before{
+transform:translateX(100%);
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 35px rgba(255,255,255,0.08);
+}
+
+.card h2{
+font-size:1.5rem;
+margin-bottom:15px;
+}
+
+.card p{
+color:#c7c7c7;
+line-height:1.7;
+}
+
+/* =========================
+QUIZ
+========================= */
+
+.quiz-box{
+max-width:850px;
+margin:auto;
+}
+
+.question{
+font-size:1.4rem;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+.answers{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.answer{
+padding:18px;
+border:none;
+border-radius:18px;
+background:rgba(255,255,255,0.05);
+color:white;
+cursor:pointer;
+transition:.3s;
+font-size:1rem;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.answer:hover{
+background:rgba(255,255,255,0.12);
+transform:translateX(5px);
+}
+
+.correct{
+background:#0f5132 !important;
+}
+
+.wrong{
+background:#7f1d1d !important;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.stat{
+padding:14px 20px;
+background:rgba(255,255,255,0.05);
+border-radius:18px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.timer{
+height:10px;
+width:100%;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.timer-fill{
+height:100%;
+width:100%;
+background:white;
+transition:1s linear;
+}
+
+/* =========================
+NEWS
+========================= */
+
+.news-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.news-card{
+overflow:hidden;
+border-radius:28px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+transition:.4s;
+}
+
+.news-card:hover{
+transform:translateY(-6px);
+box-shadow:0 0 30px rgba(255,255,255,0.08);
+}
+
+.news-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.news-content{
+padding:24px;
+}
+
+.news-content h3{
+font-size:1.3rem;
+margin-bottom:12px;
+}
+
+.news-content p{
+line-height:1.7;
+color:#cfcfcf;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.nav-links{
+overflow:auto;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="gradient g1"></div>
+<div class="gradient g2"></div>
+<div class="gradient g3"></div>
+<div class="grid"></div>
+</div>
+
+<!-- NAV -->
+
+<nav>
+<div class="nav-inner">
+
+<div class="logo">
+<span>E</span>
+<span>U</span>
+<span>N</span>
+<span>E</span>
+<span>X</span>
+<span>U</span>
+<span>S</span>
+</div>
+
+<div class="nav-links">
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('quiz')">Quiz</button>
+<button onclick="showSection('glossar')">Glossar</button>
+<button onclick="showSection('news')">News</button>
+</div>
+
+</div>
+</nav>
+
+<!-- HOME -->
+
+<section class="section active" id="home">
+
+<div class="hero">
+<h1>EUROPÄISCHER RAT</h1>
+
+<p style="font-family:cursive; font-size:1.6rem; opacity:0.7; margin-top:10px;">
+by Saheibrüli
+</p>
+
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdKAUVwu90aK0tkOrzZGJ-Dj0gmLFpHwlwYZhRKCcPirq4dWA/viewform?usp=header"
+target="_blank"
+style="
+display:inline-block;
+margin-top:20px;
+padding:14px 26px;
+border-radius:14px;
+background:linear-gradient(135deg,#0077ff,#00a2ff);
+color:white;
+font-weight:700;
+text-decoration:none;
+box-shadow:0 0 25px rgba(0,120,255,0.4);
+transition:.3s;
+">
+EUROTASTISCHE UMFRAGE BEGINNEN
+  
+</a>
+
+
+
+<div class="grid-layout">
+
+<div class="card">
+<h2>🏛 Europäischer Rat</h2>
+<p>
+Der Europäische Rat bestimmt die politische Richtung der EU.
+Hier treffen sich die Staats- und Regierungschefs der Mitgliedstaaten.
+</p>
+</div>
+
+<div class="card">
+<h2>⚖ Kritik</h2>
+<p>
+Kritiker bemängeln oft mangelnde Transparenz,
+langsame Entscheidungen und den großen Einfluss einzelner Staaten.
+</p>
+</div>
+
+<div class="card">
+<h2>📜 Verträge</h2>
+<p>
+Der Vertrag von Maastricht und der Vertrag von Lissabon
+prägten die heutige Rolle des Europäischen Rates.
+</p>
+</div>
+
+<div class="card">
+<h2>🇪🇺 Institutionen</h2>
+<p>
+Lerne die Unterschiede zwischen Europäischem Rat,
+EU-Kommission und Europäischem Parlament kennen.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="section" id="quiz">
+
+<div class="hero">
+<h1>QUIZ MODUS</h1>
+<p>
+Teste dein Wissen über die Europäische Union,
+Institutionen, Verträge und politische Entscheidungen.
+</p>
+</div>
+
+<div class="card quiz-box">
+
+<div class="top">
+<div class="stat">Frage <span id="qnum">1</span></div>
+<div class="stat">Punkte: <span id="score">0</span></div>
+<div class="stat">Zeit: <span id="time">20</span>s</div>
+</div>
+
+<div class="timer">
+<div class="timer-fill" id="fill"></div>
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="answers" id="answers"></div>
+
+</div>
+
+</section>
+
+<!-- GLOSSAR -->
+
+<section class="section" id="glossar">
+
+<div class="hero">
+<h1>GLOSSAR</h1>
+<p>
+Wichtige Fachbegriffe rund um den Europäischen Rat
+und die Europäische Union einfach erklärt.
+</p>
+</div>
+
+<div class="grid-layout">
+
+<div class="card">
+<h2>Qualifizierte Mehrheit</h2>
+<p>
+Ein Abstimmungssystem der EU.
+Nicht nur viele Länder müssen zustimmen,
+sondern auch ein großer Teil der EU-Bevölkerung.
+</p>
+</div>
+
+<div class="card">
+<h2>Art. 15 EU-Vertrag</h2>
+<p>
+Beschreibt Aufgaben und Rolle des Europäischen Rates.
+Der Rat legt politische Ziele und Prioritäten fest.
+</p>
+</div>
+
+<div class="card">
+<h2>EU-Kommission</h2>
+<p>
+Die Kommission schlägt Gesetze vor
+und überwacht die Einhaltung von EU-Recht.
+</p>
+</div>
+
+<div class="card">
+<h2>Europäisches Parlament</h2>
+<p>
+Das Parlament wird direkt von den Bürgerinnen
+und Bürgern der EU gewählt.
+</p>
+</div>
+
+<div class="card">
+<h2>Vertrag von Lissabon</h2>
+<p>
+Stärkte die Rolle des Europäischen Rates
+und führte das Amt des Ratspräsidenten ein.
+</p>
+</div>
+
+<div class="card">
+<h2>Vetorecht</h2>
+<p>
+Manche Entscheidungen können blockiert werden,
+wenn ein Mitgliedstaat nicht zustimmt.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWS -->
+
+<section class="section" id="news">
+
+<div class="hero">
+<h1>EU NEWS</h1>
+<p>
+Aktuelle politische Entwicklungen,
+Gipfeltreffen und Entscheidungen des Europäischen Rates.
+</p>
+</div>
+
+<div class="news-grid">
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+<h3>EU diskutiert neue Sicherheitsstrategie</h3>
+
+<p>
+Der Europäische Rat berät aktuell über
+gemeinsame Sicherheitsmaßnahmen und stärkere Zusammenarbeit
+bei Verteidigung und Außengrenzen.
+</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+<h3>Klimaziele sorgen für Diskussionen</h3>
+
+<p>
+Mehrere Mitgliedstaaten diskutieren über strengere
+Klimaziele und neue Regelungen für Industrie und Energie.
+</p>
+</div>
+</div>
+
+<div class="news-card">
+<img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1200&auto=format&fit=crop">
+
+<div class="news-content">
+<h3>Migration bleibt zentrales Thema</h3>
+
+<p>
+Beim letzten Gipfel stand die europäische
+Migrationspolitik erneut im Mittelpunkt der Verhandlungen.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const sections = document.querySelectorAll(".section");
+
+function showSection(id){
+
+sections.forEach(sec=>{
+sec.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+/* =========================
+QUIZ
+========================= */
+
+const questions = [
+
+{
+q:"Was ist die Hauptaufgabe des Europäischen Rates?",
+a:[
+"Die politische Richtung der EU festlegen",
+"Steuern bestimmen",
+"Gerichte kontrollieren",
+"Polizei leiten"
+],
+c:0
+},
+
+{
+q:"Wer sitzt im Europäischen Rat?",
+a:[
+"Nur Richter",
+"Abgeordnete aus Städten",
+"Staats- und Regierungschefs",
+"Nur die EU-Kommission"
+],
+c:2
+},
+
+{
+q:"Was macht die EU-Kommission hauptsächlich?",
+a:[
+"Gesetze vorschlagen",
+"Soldaten befehligen",
+"Schulen kontrollieren",
+"Fußballturniere organisieren"
+],
+c:0
+},
+
+{
+q:"Warum wird der Europäische Rat kritisiert?",
+a:[
+"Weil Entscheidungen oft langsam sind",
+"Weil es keine Mitglieder gibt",
+"Weil er keine Treffen macht",
+"Weil nur Jugendliche abstimmen"
+],
+c:0
+}
+
+];
+
+let current = 0;
+let score = 0;
+let time = 20;
+let timer;
+
+function loadQuestion(){
+
+const q = questions[current];
+
+document.getElementById("qnum").innerText =
+current + 1;
+
+document.getElementById("score").innerText =
+score;
+
+document.getElementById("question").innerText =
+q.q;
+
+const answers = document.getElementById("answers");
+
+answers.innerHTML = "";
+
+q.a.forEach((ans,index)=>{
+
+const btn = document.createElement("button");
+
+btn.className = "answer";
+
+btn.innerText = ans;
+
+btn.onclick = ()=>check(index);
+
+answers.appendChild(btn);
+
+});
+
+startTimer();
+
+}
+
+function startTimer(){
+
+clearInterval(timer);
+
+time = 20;
+
+timer = setInterval(()=>{
+
+time--;
+
+document.getElementById("time").innerText = time;
+
+document.getElementById("fill").style.width =
+(time/20)*100 + "%";
+
+if(time <= 0){
+
+clearInterval(timer);
+
+next();
+
+}
+
+},1000);
+
+}
+
+function check(index){
+
+clearInterval(timer);
+
+const q = questions[current];
+
+const buttons =
+document.querySelectorAll(".answer");
+
+buttons.forEach((btn,i)=>{
+
+if(i === q.c){
+btn.classList.add("correct");
+}
+
+if(i === index && i !== q.c){
+btn.classList.add("wrong");
+}
+
+});
+
+if(index === q.c){
+score += 10;
+document.getElementById("score").innerText = score;
+}
+
+setTimeout(()=>{
+next();
+},1800);
+
+}
+
+function next(){
+
+current++;
+
+if(current >= questions.length){
+
+document.getElementById("question").innerHTML =
+"🎉 Quiz beendet!";
+
+document.getElementById("answers").innerHTML =
+"<button class='answer'>Punkte: "+score+"</button>";
+
+clearInterval(timer);
+
+return;
+}
+
+loadQuestion();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
